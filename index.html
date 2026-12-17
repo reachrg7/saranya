@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শরণ্য ঘোষের শুভ অন্নপ্রাশন</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Bengali (Galada, Tiro Bangla, Hind Siliguri) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@300;400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        crimson: {
+                            DEFAULT: '#7A0B1E',
+                            dark: '#520613',
+                            light: '#9E1A30'
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F3E5AB',
+                            dark: '#AA820A'
+                        },
+                        cream: '#FFF9F0'
+                    },
+                    fontFamily: {
+                        galada: ['Galada', 'cursive'],
+                        tiro: ['Tiro Bangla', 'serif'],
+                        hind: ['Hind Siliguri', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom traditional styling & animations */
+        body {
+            background-color: #3a040d;
+            background-image: radial-gradient(circle at center, #520613 0%, #2b0209 100%);
+            font-family: 'Hind Siliguri', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Ornate gold double border card effect */
+        .invitation-card {
+            background-color: #FFF9F0;
+            background-image: radial-gradient(#e8dcc5 0.75px, transparent 0.75px);
+            background-size: 20px 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 0 6px #7A0B1E, 0 0 0 8px #D4AF37;
+            position: relative;
+        }
+
+        .inner-border {
+            border: 2px solid #D4AF37;
+            position: relative;
+        }
+
+        .inner-border::before {
+            content: '';
+            position: absolute;
+            top: 4px; left: 4px; right: 4px; bottom: 4px;
+            border: 1px dashed rgba(122, 11, 30, 0.35);
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        /* Slow spin animation for alpona motifs */
+        @keyframes slow-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .animate-alpona {
+            animation: slow-spin 45s linear infinite;
+        }
+
+        /* Falling flower petals */
+        .petal-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            top: -10%;
+            background: linear-gradient(135deg, #ff7e5f, #feb47b);
+            border-radius: 150% 0 150% 0;
+            opacity: 0.7;
+            animation: fall linear infinite;
+        }
+
+        .petal.gold-petal {
+            background: linear-gradient(135deg, #D4AF37, #F3E5AB);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.75;
+            }
+            90% {
+                opacity: 0.75;
+            }
+            100% {
+                transform: translate(60px, 110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Shimmer effect for main title */
+        .gold-text-shimmer {
+            background: linear-gradient(to right, #9A7209 0%, #D4AF37 30%, #F3E5AB 50%, #D4AF37 70%, #9A7209 100%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shine 4s linear infinite;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Toast notification */
+        #toast {
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+            transform: translateY(20px);
+        }
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-3 sm:p-6 md:p-10 antialiased">
+
+    <!-- Falling Marigold & Gold Petals Container -->
+    <div id="petals" class="petal-container"></div>
+
+    <!-- Main Invitation Card Container -->
+    <main class="w-full max-w-2xl invitation-card rounded-2xl p-3 sm:p-5 my-4 z-10">
+        <div class="inner-border rounded-xl p-5 sm:p-8 md:p-10 text-center overflow-hidden">
+
+            <!-- Top Decorative Corner SVGs -->
+            <div class="flex justify-between items-start -mt-2 -mx-2 sm:-mt-4 sm:-mx-4 mb-2 pointer-events-none">
+                <!-- Left Corner Alpona -->
+                <svg class="w-12 h-12 sm:w-16 sm:h-16 text-crimson opacity-80" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5,5 Q30,5 50,25 Q25,25 25,50 Q5,30 5,5 Z" fill="#D4AF37" fill-opacity="0.2"/>
+                    <path d="M5,5 L40,5 M5,5 L5,40" stroke="#D4AF37" stroke-width="3"/>
+                    <circle cx="15" cy="15" r="4" fill="#7A0B1E"/>
+                    <path d="M10,35 Q25,25 35,10" stroke="#7A0B1E" stroke-width="1.5"/>
+                </svg>
+
+                <!-- Center Sacred Motif (Pranava / Swastik Inspired Floral) -->
+                <div class="flex flex-col items-center pt-1">
+                    <p class="text-crimson font-tiro text-sm sm:text-base font-bold tracking-wider mb-1">
+                        ॥ শ্রীশ্রীপ্রজাপতয়ে নমঃ ॥
+                    </p>
+                    <svg class="w-10 h-10 sm:w-12 sm:h-12 text-gold" viewBox="0 0 100 100" fill="currentColor">
+                        <!-- Stylized Lotus / Pradip motif -->
+                        <path d="M50 15 C55 30, 70 40, 85 45 C70 50, 55 60, 50 75 C45 60, 30 50, 15 45 C30 40, 45 30, 50 15 Z" fill="#7A0B1E"/>
+                        <circle cx="50" cy="45" r="8" fill="#D4AF37"/>
+                        <path d="M50 75 Q35 88 20 80 Q35 78 50 75 Q65 78 80 80 Q65 88 50 75 Z" fill="#D4AF37"/>
+                    </svg>
+                </div>
+
+                <!-- Right Corner Alpona (Mirrored) -->
+                <svg class="w-12 h-12 sm:w-16 sm:h-16 text-crimson opacity-80 transform scale-x-[-1]" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5,5 Q30,5 50,25 Q25,25 25,50 Q5,30 5,5 Z" fill="#D4AF37" fill-opacity="0.2"/>
+                    <path d="M5,5 L40,5 M5,5 L5,40" stroke="#D4AF37" stroke-width="3"/>
+                    <circle cx="15" cy="15" r="4" fill="#7A0B1E"/>
+                    <path d="M10,35 Q25,25 35,10" stroke="#7A0B1E" stroke-width="1.5"/>
+                </svg>
+            </div>
+
+            <!-- Main Header -->
+            <div class="relative py-2">
+                <span class="inline-block px-4 py-1 rounded-full bg-crimson/10 text-crimson font-semibold text-xs sm:text-sm tracking-widest border border-crimson/20 mb-3">
+                    সাদর আমন্ত্রণ
+                </span>
+                <h1 class="font-galada text-4xl sm:text-5xl md:text-6xl gold-text-shimmer leading-tight drop-shadow-sm">
+                    শুভ অন্নপ্রাশন
+                </h1>
+                <!-- Divider -->
+                <div class="flex items-center justify-center gap-3 my-4">
+                    <span class="h-[1px] w-16 sm:w-24 bg-gradient-to-r from-transparent to-gold"></span>
+                    <i class="fa-solid fa-fan text-gold text-xs animate-spin" style="animation-duration: 12s;"></i>
+                    <span class="h-[1px] w-16 sm:w-24 bg-gradient-to-l from-transparent to-gold"></span>
+                </div>
+            </div>
+
+            <!-- Elder Brother Druhin's Message Box -->
+            <div class="bg-gradient-to-br from-crimson/5 to-gold/10 rounded-xl p-5 sm:p-6 border border-gold/40 shadow-inner mb-8 relative">
+                <i class="fa-solid fa-quote-left text-gold/30 text-2xl absolute top-3 left-3"></i>
+                <p class="font-tiro text-crimson text-lg sm:text-xl font-bold mb-2">
+                    আমার ছোট্ট ভাইয়ের মুখেভাত!
+                </p>
+                <p class="text-gray-800 font-hind text-base sm:text-lg leading-relaxed">
+                    আমি <strong class="text-crimson font-semibold">দ্রুহিন</strong>, আমার ছোট্ট ভাই <strong class="text-crimson font-semibold">শরণ্যর</strong> শুভ অন্নপ্রাশন অনুষ্ঠানে আপনাদের সকলকে সপরিবারে আন্তরিক আমন্ত্রণ জানাচ্ছি।
+                </p>
+                <i class="fa-solid fa-quote-right text-gold/30 text-2xl absolute bottom-3 right-3"></i>
+            </div>
+
+            <!-- Baby Boy's Name & Rotating Alpona Backdrop -->
+            <div class="relative flex flex-col items-center justify-center my-8 py-6">
+                <!-- Background Alpona Mandala SVG -->
+                <svg class="w-48 h-48 sm:w-56 sm:h-56 text-gold/20 absolute animate-alpona pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+                    <circle cx="100" cy="100" r="85" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6,6"/>
+                    <circle cx="100" cy="100" r="65" fill="none" stroke="currentColor" stroke-width="1"/>
+                    <path d="M100 10 L110 35 L135 25 L125 50 L150 55 L130 75 L155 95 L130 105 L150 125 L125 135 L135 160 L110 150 L100 175 L90 150 L65 160 L75 135 L50 125 L70 105 L45 95 L70 75 L50 55 L75 50 L65 25 L90 35 Z" fill-opacity="0.35"/>
+                </svg>
+
+                <!-- Family Details -->
+                <div class="relative z-10 space-y-2.5 text-gray-800 font-tiro text-sm sm:text-base md:text-lg leading-relaxed max-w-md mx-auto">
+                    <p>শ্রী লোকনাথ ঘোষ ও শ্রীমতী সুমিত্রা ঘোষের <span class="text-crimson font-semibold">কনিষ্ঠ পৌত্র</span></p>
+                    <p>শ্রী শান্তিরঞ্জন ও শ্রীমতী স্বপ্নার <span class="text-crimson font-semibold">দৌহিত্র</span></p>
+                    <p>শ্রী রাজু ঘোষ ও শ্রীমতী সঙ্গীতা ঘোষের <span class="text-crimson font-semibold">কনিষ্ঠ পুত্র</span></p>
+
+                    <div class="pt-4">
+                        <span class="inline-block px-3 py-0.5 text-xs font-hind font-medium bg-gold/20 text-crimson rounded-full mb-2">
+                            আশীর্বাদ প্রার্থী
+                        </span>
+                        <h2 class="font-galada text-4xl sm:text-5xl text-crimson drop-shadow-sm">
+                            শরণ্য ঘোষ
+                        </h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Date, Ceremony & Countdown Highlight Card -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-8">
+                <!-- Date & Ceremony Card -->
+                <div class="bg-crimson text-cream rounded-xl p-5 shadow-lg border-2 border-gold flex flex-col justify-center items-center">
+                    <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center mb-2 text-gold-light">
+                        <i class="fa-regular fa-calendar-check text-xl"></i>
+                    </div>
+                    <p class="text-gold-light text-xs uppercase tracking-wider font-medium mb-1">শুভ দিনক্ষণ</p>
+                    <p class="font-tiro text-2xl sm:text-3xl font-bold text-white">১লা ফাল্গুন</p>
+                    <p class="font-hind text-sm text-gold-light mt-0.5">(১৪ই ফেব্রুয়ারি)</p>
+                    <div class="w-12 h-[1px] bg-gold/50 my-2.5"></div>
+                    <p class="font-hind text-sm font-medium text-cream">আশীর্বাদ ও মধ্যাহ্নভোজ</p>
+                </div>
+
+                <!-- Live Countdown Card -->
+                <div class="bg-white rounded-xl p-5 shadow-md border-2 border-gold/60 flex flex-col justify-center items-center">
+                    <div class="w-10 h-10 rounded-full bg-crimson/10 flex items-center justify-center mb-2 text-crimson">
+                        <i class="fa-regular fa-clock text-xl"></i>
+                    </div>
+                    <p class="text-crimson text-xs font-bold tracking-wider mb-3">অনুষ্ঠান শুরু হতে বাকি</p>
+                    <div id="countdown" class="grid grid-cols-4 gap-2 w-full text-center">
+                        <div class="bg-cream rounded-lg p-1.5 border border-gold/30">
+                            <span id="days" class="block font-bold text-lg sm:text-xl text-crimson">০০</span>
+                            <span class="text-[10px] text-gray-600">দিন</span>
+                        </div>
+                        <div class="bg-cream rounded-lg p-1.5 border border-gold/30">
+                            <span id="hours" class="block font-bold text-lg sm:text-xl text-crimson">০০</span>
+                            <span class="text-[10px] text-gray-600">ঘণ্টা</span>
+                        </div>
+                        <div class="bg-cream rounded-lg p-1.5 border border-gold/30">
+                            <span id="minutes" class="block font-bold text-lg sm:text-xl text-crimson">০০</span>
+                            <span class="text-[10px] text-gray-600">মিনিট</span>
+                        </div>
+                        <div class="bg-cream rounded-lg p-1.5 border border-gold/30">
+                            <span id="seconds" class="block font-bold text-lg sm:text-xl text-crimson">০০</span>
+                            <span class="text-[10px] text-gray-600">সেকেন্ড</span>
+                        </div>
+                    </div>
+                    <p id="countdown-msg" class="text-xs text-crimson font-medium mt-2 hidden">আজই শুভ অন্নপ্রাশন! আপনাদের স্বাগতম।</p>
+                </div>
+            </div>
+
+            <!-- Venue Section -->
+            <div class="bg-white/80 rounded-xl p-5 sm:p-6 border border-gold/50 shadow-sm mb-8">
+                <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-crimson text-gold-light mb-2">
+                    <i class="fa-solid fa-location-dot text-lg"></i>
+                </div>
+                <h3 class="font-tiro text-xl text-crimson font-bold mb-2">অনুষ্ঠানস্থল</h3>
+                <p class="font-hind text-gray-800 text-base sm:text-lg font-medium leading-relaxed">
+                    ঘোষ পাড়া অনুষ্ঠানবাড়ি (সবুজ সংঘ ক্লাবের পাশে),<br>
+                    নন্দনপুর, খানাকুল, হুগলী।
+                </p>
+                <a href="https://maps.google.com/?q=Nandanpur,Khanakul,Hooghly,West+Bengal" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 mt-4 px-4 py-2 rounded-full bg-cream border border-crimson/30 text-crimson hover:bg-crimson hover:text-white transition-colors text-sm font-medium shadow-sm">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>গুগল ম্যাপে পথ দেখুন</span>
+                </a>
+            </div>
+
+            <!-- RSVP & Action Buttons -->
+            <div class="border-t border-gold/40 pt-6 pb-2">
+                <p class="text-xs text-gray-500 uppercase tracking-widest mb-1">যোগাযোগ / RSVP</p>
+                <p class="font-tiro text-lg sm:text-xl font-bold text-crimson mb-4">
+                    রাজু ঘোষ — <span class="font-hind">৯৮০০৯৮৬২৩৪</span>
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <!-- Direct Click-to-Call Button -->
+                    <a href="tel:9800986234"
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-crimson hover:bg-crimson-light text-white font-medium shadow-md hover:shadow-lg transition-all active:scale-95">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <span>ফোন করুন (9800986234)</span>
+                    </a>
+
+                    <!-- WhatsApp Share Button -->
+                    <button onclick="shareOnWhatsApp()"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#1fb858] text-white font-medium shadow-md hover:shadow-lg transition-all active:scale-95">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>হোয়াটসঅ্যাপে শেয়ার করুন</span>
+                    </button>
+                </div>
+
+                <!-- Copy Link Utility -->
+                <button onclick="copyInviteLink()"
+                        class="mt-4 inline-flex items-center gap-1.5 text-xs text-gray-600 hover:text-crimson transition-colors underline decoration-dotted">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>আমন্ত্রণপত্রের লিঙ্ক কপি করুন</span>
+                </button>
+            </div>
+
+            <!-- Bottom Decorative Footer -->
+            <div class="mt-6 pt-3 flex items-center justify-center gap-3 opacity-80">
+                <span class="h-[1px] w-12 bg-gold"></span>
+                <span class="font-tiro text-xs sm:text-sm text-crimson">আপনাদের উপস্থিতি আমাদের একান্ত কাম্য</span>
+                <span class="h-[1px] w-12 bg-gold"></span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Custom Toast Notification (No alert() used) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-crimson-dark text-gold-light border border-gold px-5 py-2.5 rounded-full shadow-2xl text-sm font-medium z-50 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-gold"></i>
+        <span id="toast-message">লিঙ্ক কপি করা হয়েছে!</span>
+    </div>
+
+    <script>
+        // Convert English digits to Bengali digits
+        function toBengaliNumber(num) {
+            const bengaliDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            return String(num).padStart(2, '0').replace(/\d/g, d => bengaliDigits[d]);
+        }
+
+        // Initialize Falling Petals
+        function createPetals() {
+            const container = document.getElementById('petals');
+            const petalCount = 18;
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                if (i % 3 === 0) petal.classList.add('gold-petal');
+
+                const size = Math.random() * 10 + 8; // 8px to 18px
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size}px`;
+                petal.style.left = `${Math.random() * 100}vw`;
+                petal.style.animationDuration = `${Math.random() * 6 + 7}s`;
+                petal.style.animationDelay = `${Math.random() * 8}s`;
+
+                container.appendChild(petal);
+            }
+        }
+
+        // Countdown Timer Logic (Targets upcoming 14th February)
+        function startCountdown() {
+            const now = new Date();
+            let targetYear = now.getFullYear();
+            // February is month index 1
+            let targetDate = new Date(targetYear, 1, 14, 10, 0, 0).getTime();
+
+            // If Feb 14 of this year has already passed, point to next year's Feb 14
+            if (now.getTime() > targetDate + (24 * 60 * 60 * 1000)) {
+                targetDate = new Date(targetYear + 1, 1, 14, 10, 0, 0).getTime();
+            }
+
+            const timerInterval = setInterval(() => {
+                const currentTime = new Date().getTime();
+                const distance = targetDate - currentTime;
+
+                if (distance <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById('countdown').classList.add('hidden');
+                    document.getElementById('countdown-msg').classList.remove('hidden');
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = toBengaliNumber(days);
+                document.getElementById('hours').textContent = toBengaliNumber(hours);
+                document.getElementById('minutes').textContent = toBengaliNumber(minutes);
+                document.getElementById('seconds').textContent = toBengaliNumber(seconds);
+            }, 1000);
+        }
+
+        // WhatsApp Share Function
+        function shareOnWhatsApp() {
+            const currentUrl = window.location.href;
+            const message =
+                `॥ শ্রীশ্রীপ্রজাপতয়ে নমঃ ॥\n` +
+                `*শুভ অন্নপ্রাশন*\n\n` +
+                `আমার ছোট্ট ভাই শরণ্য ঘোষের শুভ অন্নপ্রাশন অনুষ্ঠানে আপনাদের সকলকে সপরিবারে আন্তরিক আমন্ত্রণ জানাচ্ছি।\n` +
+                `📅 তারিখ: ১লা ফাল্গুন (১৪ই ফেব্রুয়ারি)\n` +
+                `📍 স্থান: ঘোষ পাড়া অনুষ্ঠানবাড়ি (সবুজ সংঘ ক্লাবের পাশে), নন্দনপুর, খানাকুল, হুগলী।\n\n` +
+                `ডিজিটাল নিমন্ত্রণপত্রটি দেখতে নিচের লিঙ্কে ক্লিক করুন:\n${currentUrl}`;
+
+            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Copy Link Function (using fallback execCommand for iframe compatibility)
+        function copyInviteLink() {
+            const url = window.location.href;
+            const tempInput = document.createElement('input');
+            tempInput.value = url;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('আমন্ত্রণপত্রের লিঙ্ক কপি করা হয়েছে!');
+            } catch (err) {
+                showToast('লিঙ্ক কপি করতে সমস্যা হয়েছে।');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Toast Helper
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize on Window Load
+        window.onload = function () {
+            createPetals();
+            startCountdown();
+        };
+    </script>
+</body>
+</html>
